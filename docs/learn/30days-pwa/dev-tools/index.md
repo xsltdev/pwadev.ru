@@ -16,7 +16,7 @@ hide:
 
     ***
 
-    -   Использование расширения PWA Studio Visual Studio Code для начала создания PWA
+    -   Использование расширения PWABuilder Studio Visual Studio Code для начала создания PWA
     -   Создание PWA с помощью шаблона кода PWA Starter
     -   Как начать работу
     -   Взгляд на то, что находится под капотом.

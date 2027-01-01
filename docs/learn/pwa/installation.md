@@ -72,11 +72,15 @@ PWA, установленные на настольных компьютерах
 
     При установке могут быть открыты другие возможности, недоступные для PWA, работающих на вкладке браузера. Подробнее об этом мы поговорим в главе [Возможности](capabilities.md).
 
-После установки приложения на рабочий стол пользователи могут перейти в раздел `about:apps`, щелкнуть правой кнопкой мыши на PWA и выбрать "Start App when you Sign In", если они хотят, чтобы приложение открывалось автоматически при запуске.
+После установки приложения на рабочий стол пользователи могут открыть `about:apps`, щёлкнуть правой кнопкой мыши по PWA и выбрать «Запускать приложение при входе в систему», если оно должно открываться вместе с системой. В английской сборке Chrome этот пункт называется Start App when you Sign In.
 
 ### Установка на iOS и iPadOS
 
-На iOS и iPadOS браузер не показывает автоматическую подсказку установки. PWA здесь по-прежнему добавляют на экран «Домой» вручную, через меню «Поделиться». До iOS 16.4 этот пункт был только в Safari. Начиная с iOS 16.4 установку поддерживают и другие браузеры на WebKit, у которых есть «На экран Домой»; с iOS 17 то же действие доступно из Safari View Controller. Рекомендуется добавить в HTML тег [`apple-touch-icon`](https://developer.mozilla.org/docs/Web/HTML/Attributes/rel#apple-touch-icon). Чтобы задать значок, включите путь к нему в `<head>`, например так:
+На iOS и iPadOS браузер не показывает автоматическую подсказку установки. Значок на экран «Домой» пользователь добавляет сам, через меню «Поделиться». До iOS 16.4 этот пункт был только в Safari. С iOS 16.4 его показывают и другие браузеры на WebKit; с iOS 17 то же действие доступно из Safari View Controller.
+
+С iOS 26 и iPadOS 26 (Safari 26) у установки больше нет требований со стороны сайта. Любой сайт, добавленный на экран «Домой», по умолчанию открывается как веб-приложение. В окне добавления есть переключатель «Открывать как веб-приложение»: если его выключить, получится обычная закладка, даже когда у сайта есть манифест. Манифест по-прежнему задаёт имя, значок и остальное поведение, но без него веб-приложение тоже откроется. Подробности — в [заметке WebKit о Safari 26](https://webkit.org/blog/17333/webkit-features-in-safari-26-0/).
+
+Рекомендуется добавить в HTML тег [`apple-touch-icon`](https://developer.mozilla.org/docs/Web/HTML/Attributes/rel#apple-touch-icon). Чтобы задать значок, включите путь к нему в `<head>`, например так:
 
 ```html
 <link rel="apple-touch-icon" href="/icons/ios.png" />
@@ -91,7 +95,7 @@ Safari использует эту информацию для создания 
 1.  Откройте меню "Поделиться", доступное в нижней или верхней части браузера.
 2.  Нажмите **Добавить на главный экран**.
 3.  Подтвердите название приложения; название может быть изменено пользователем.
-4.  Нажмите **Добавить**. На iOS и iPadOS закладки на веб-сайты и PWA выглядят на главном экране одинаково.
+4.  На iOS 26 и новее оставьте включённым **Открывать как веб-приложение**, если нужен отдельный запуск, и нажмите **Добавить**. На более ранних версиях достаточно нажать **Добавить**. На экране «Домой» значки закладки и веб-приложения выглядят похоже.
 
 <video controls autoplay>
 <source src="/learn/pwa/installation-4.mp4" />
@@ -184,7 +188,7 @@ PWA, установленные с помощью ярлыков:
 
 -   [Google Play Store для Android и ChromeOS](https://chromeos.dev/en/publish/pwa-in-play), с использованием [Trusted Web Activity](https://developer.chrome.com/docs/android/trusted-web-activity/).
 -   Apple App Store для iOS, macOS и iPadOS, использующий WKWebView и [App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/).
--   [Microsoft Store для Windows 10 и 11](https://docs.microsoft.com/en-us/windows/uwp/publish/pwa/overview), с использованием пакетов APPX.
+-   [Microsoft Store для Windows 10 и 11](https://learn.microsoft.com/microsoft-edge/progressive-web-apps-chromium/how-to/microsoft-store). PWABuilder собирает `.msixbundle` и `.classic.appxbundle`.
 -   [Samsung Galaxy Store](https://samsunginternet.github.io/introducing-progressive-web-apps-to-samsung-galaxy-store/), с использованием майнинг-сервера Samsung WebAPK.
 -   Huawei AppGallery, с использованием контейнера [QuickApp для вашего HTML-приложения](https://developer.huawei.com/consumer/en/doc/development/quickApp-Guides/quickapp-h5-to-quickapp-introduction-0000001150075595).
 
@@ -201,7 +205,7 @@ PWA, установленные с помощью ярлыков:
 -   [Паттерны для продвижения установки PWA](https://web.dev/articles/promote-install)
 -   [Использование PWA в приложении для Android](https://web.dev/articles/using-a-pwa-in-your-android-app)
 -   [Размещение своего Progressive Web App в Google Play](https://chromeos.dev/en/publish/pwa-in-play)
--   [Представление PWA в Microsoft Store](https://docs.microsoft.com/en-us/windows/uwp/publish/pwa/overview)
+-   [Представление PWA в Microsoft Store](https://learn.microsoft.com/microsoft-edge/progressive-web-apps-chromium/how-to/microsoft-store)
 -   [Публикация PWA в App Store](https://firt.dev/pwa-stores/)
 -   [WebKit: App-Bound Domains](https://webkit.org/blog/10882/app-bound-domains/)
 

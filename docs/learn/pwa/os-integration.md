@@ -55,7 +55,9 @@ await writable.write(contents);
 await writable.close();
 ```
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-os-integration-file" src="https://mlearn-pwa-os-integration-file.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 !!!warning ""
 
@@ -82,36 +84,39 @@ API доступа к файловой системе позволяет отк�
 
 ## Работа с URL
 
-С помощью функции обработки URL-адресов PWA может перехватывать ссылки, входящие в область действия операционной системы, и отображать их в окне PWA, а не на вкладке браузера по умолчанию. Например, если вы получаете сообщение со ссылкой на PWA или нажимаете на глубокую ссылку (URL-адрес, указывающий на определенный фрагмент содержимого) в PWA, содержимое откроется в отдельном окне.
+Установленное PWA может открывать ссылки своей области действия в собственном окне, а не на вкладке браузера. Так происходит, когда пользователь получает сообщение со ссылкой на приложение или нажимает глубокую ссылку на конкретный экран.
 
-Такое поведение автоматически доступно на Android при использовании WebAPK, например, когда пользователи устанавливают PWA с помощью Chrome. Перехват URL-адресов в PWA, установленных на iOS и iPadOS, из Safari невозможен.
+На Android с WebAPK Chrome регистрирует приложение как обработчик ссылок области манифеста. С Chrome 139 то же поведение по умолчанию действует на Windows, macOS и Linux: ссылка открывается в установленном PWA, если пользователь не отключил захват навигации. На iOS и iPadOS ссылки установленного из Safari веб-приложения в его окно сами не перехватываются; для публикации в App Store это настраивается отдельно, в том числе через [PWABuilder](https://www.pwabuilder.com/).
 
-Для настольных браузеров сообщество веб-браузеров создало новую спецификацию. В настоящее время эта спецификация является [экспериментальной](experimental.md); она добавляет новый член файла манифеста: `url_handlers`. Это свойство ожидает массив исходных кодов, которые PWA хочет перехватить. Происхождение вашего PWA будет предоставлено автоматически, а все остальные происхождения должны принять эту обработку, действующую через файл с именем `web-app-origin-association`. Например, если манифест вашего PWA размещен на web.dev, и вы хотите добавить origin app.web.dev, то это будет выглядеть следующим образом:
-
-```json
-"url_handlers": [
-    {"origin": "https://app.web.dev"},
-]
-```
-
-В этом случае браузер будет проверять наличие файла по адресу `app.web.dev/.well-known/web-app-origin-association`, принимая обработку URL из URL области действия PWA. Разработчик должен создать этот файл. В следующем примере файл выглядит следующим образом:
+Как открыть окно, задаёт [Launch Handler API](https://developer.chrome.com/docs/web-platform/launch-handler) и поле манифеста `launch_handler`. Chrome больше не использует поле `url_handlers` из ранних черновиков.
 
 ```json
-{
-    "web_apps": [
-        {
-            "manifest": "/mypwa/app.webmanifest",
-            "details": {
-                "paths": ["/*"]
-            }
-        }
-    ]
+"launch_handler": {
+    "client_mode": "navigate-existing"
 }
 ```
 
-!!!warning ""
+Значения `client_mode`:
 
-    На Android с WebAPK PWA автоматически регистрируются в качестве обработчиков для области действия манифеста с помощью фильтра намерений Android, и добавить к нему другие origins или области действия невозможно. Для iOS и iPadOS можно обрабатывать только URL-адреса PWA, опубликованных в AppStore, например созданных с помощью [PWABuilder](https://pwabuilder.com).
+-   `navigate-new` — новая вкладка окна приложения открывает целевой адрес.
+-   `navigate-existing` — уже открытое окно переходит на этот адрес.
+-   `focus-existing` — фокус получает открытое окно, а адрес приходит в `window.launchQueue`.
+-   `auto` — браузер выбирает поведение сам. Это значение по умолчанию.
+
+Если поле не указано, Chrome подставляет `{"client_mode": "auto"}`. Страница читает запуск так:
+
+```js
+if ('launchQueue' in window) {
+    launchQueue.setConsumer((launchParams) => {
+        if (launchParams.targetURL) {
+            const url = new URL(launchParams.targetURL);
+            // разобрать url и открыть нужный экран
+        }
+    });
+}
+```
+
+Подробнее — в статье [управление навигацией в установленное PWA](https://developer.chrome.com/docs/capabilities/pwa-navigation-management).
 
 ## Работа с протоколом URL
 
@@ -144,7 +149,7 @@ API доступа к файловой системе позволяет отк�
 
 Вы можете использовать схемы URI для подключения к любому другому установленному приложению (PWA или нет) на устройствах пользователей на любой платформе. Для этого достаточно создать ссылку или использовать `navigator.href` и указать на нужную URI-схему, передав аргументы в виде URL-escaped.
 
-Можно использовать известные стандартные схемы, такие как `tel:` для телефонных звонков, `mailto:` для отправки электронной почты или `ms:` для обмена текстовыми сообщениями, а можно изучить схемы URL других приложений, например, известных приложений для обмена сообщениями, карт, навигации, онлайн-встреч, социальных сетей и магазинов приложений.
+Можно использовать известные стандартные схемы, такие как `tel:` для телефонных звонков, `mailto:` для отправки электронной почты или `sms:` для обмена текстовыми сообщениями, а можно изучить схемы URL других приложений, например, известных приложений для обмена сообщениями, карт, навигации, онлайн-встреч, социальных сетей и магазинов приложений.
 
 !!!note ""
 
@@ -172,7 +177,9 @@ API доступен только в операционных системах �
 
 Вы запрашиваете действие share, вызывая [`navigator.share(objectToShare)`](https://developer.mozilla.org/docs/Web/API/Navigator/share). Этот вызов возвращает промис, который разрешается с `undefined` или отклоняется с исключением.
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-os-integration-web-share" src="https://mlearn-pwa-os-integration-web-share.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ![Chrome на Android и Safari на iOS открывают лист общего доступа благодаря Web Share.](os-integration-1.png)
 
@@ -261,7 +268,9 @@ async function getContacts() {
 }
 ```
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-os-integration-contacts" src="https://mlearn-pwa-os-integration-contacts.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## Ресурсы
 

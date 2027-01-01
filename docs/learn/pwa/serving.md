@@ -80,7 +80,9 @@ const htmlResponse = new Response(
 
     Будьте особенно внимательны при создании ответов с помощью сервис-воркера. Некорректный код может привести к возникновению граничных ситуаций и трудноотлаживаемых проблем, например, браузер не может загрузить HTML-документ, в котором отображается PWA. При отладке всегда можно воспользоваться кнопкой перезагрузки браузера с нажатой клавишей Shift, что позволит обойти сервис-воркер; или использовать сервис-ворк devtools на поддерживаемых браузерах, как мы рассмотрим в разделе [Инструменты и отладка](tools-and-debug.md).
 
-<iframe style="width: 100%; height: 400px;" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-serving-synthesize" src="https://learn-pwa-serving-synthesize.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Ответы из кэша
 
@@ -104,11 +106,13 @@ caches.open("pwa-assets").then(cache => {
 });
 ```
 
-{% Aside 'gotchas' %} При использовании `match()` с `respondWith()` промис match разрешится либо найденным элементом, либо ничем. Отказ произойдет только в том случае, если возникла проблема, не позволившая завершить операцию поиска. Чтобы выдать ошибку, если результаты не найдены, необходимо проверить результаты перед возвратом ответа на `respondWith()`. {% endAside %}
+!!!warning ""
+
+    При использовании `match()` с `respondWith()` промис match разрешится либо найденным элементом, либо ничем. Отказ произойдет только в том случае, если возникла проблема, не позволившая завершить операцию поиска. Чтобы выдать ошибку, если результаты не найдены, необходимо проверить результаты перед возвратом ответа на `respondWith()`.
 
 ## Стратегии кэширования {#caching-strategies}
 
-Обслуживание файлов только из кэша браузера подходит не для всех случаев. Например, пользователь или браузер могут отказаться от кэша. Поэтому необходимо определить собственную стратегию доставки ресурсов для PWA. Вы не ограничены одной стратегией кэширования. Вы можете определить различные стратегии для разных шаблонов URL. Например, можно использовать одну стратегию для минимальных ресурсов пользовательского интерфейса, другую — для вызовов API, третью — для URL-адресов изображений и данных. Для этого необходимо прочитать `event.request.url` в `ServiceWorkerGlobalScope.onfetch` и разобрать его с помощью регулярных выражений или [URL Pattern](https://developer.chrome.com/articles/urlpattern/). (На момент написания статьи URL Pattern поддерживается не на всех платформах).
+Обслуживание файлов только из кэша браузера подходит не для всех случаев. Например, пользователь или браузер могут отказаться от кэша. Поэтому необходимо определить собственную стратегию доставки ресурсов для PWA. Вы не ограничены одной стратегией кэширования. Вы можете определить различные стратегии для разных шаблонов URL. Например, можно использовать одну стратегию для минимальных ресурсов пользовательского интерфейса, другую — для вызовов API, третью — для URL-адресов изображений и данных. Для этого необходимо прочитать `event.request.url` в `ServiceWorkerGlobalScope.onfetch` и разобрать его с помощью регулярных выражений или [URL Pattern](https://developer.mozilla.org/docs/Web/API/URL_Pattern_API). URL Pattern есть в актуальных Chrome, Edge, Safari и Firefox; для более старых браузеров оставьте разбор регулярным выражением.
 
 Наиболее распространенными стратегиями являются:
 
@@ -120,9 +124,9 @@ Network First
 
 : Сначала запрашивается ответ из сети, и если он не возвращается, то проверяется наличие ответа в кэше.
 
-Stale While Revalidate
+Устаревший ответ с обновлением в фоне
 
-: обслуживает ответ из кэша, а в фоновом режиме запрашивает последнюю версию и сохраняет ее в кэше для следующего запроса ресурса.
+: обслуживает ответ из кэша, а в фоновом режиме запрашивает последнюю версию и сохраняет ее в кэше для следующего запроса ресурса. В Workbox эта стратегия называется stale-while-revalidate.
 
 Network-Only
 
@@ -157,7 +161,9 @@ self.addEventListener('fetch', (event) => {
 });
 ```
 
-<iframe style="width: 100%; height: 400px;" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-serving-offline" src="https://learn-pwa-serving-offline.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Стратегия Network first
 
@@ -227,7 +233,9 @@ self.addEventListener('fetch', (event) => {
 
     Тело ответа представляет собой [ReadableStream](https://developer.mozilla.org/docs/Web/API/ReadableStream), который может быть использован только один раз. Это означает, что если вы вызовете `fetch()` для доставки ответа в PWA, поскольку ресурс не был кэширован, вы не сможете повторно использовать тот же самый ответ для обновления в кэше. Чтобы использовать его дважды, необходимо вызвать `Response.clone()`.
 
-<iframe width="100%" height="600" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-serving-stale-while-revalidate" src="https://learn-pwa-serving-stale-while-revalidate.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Стратегия Network only
 
@@ -251,7 +259,9 @@ self.addEventListener('fetch', (event) => {
 
 ![Стратегия Cache only](serving-6.png)
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-serving-cache-only" src="https://learn-pwa-serving-cache-only.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Пользовательские стратегии
 

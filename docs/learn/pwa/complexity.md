@@ -115,7 +115,7 @@ _Shared workers_ аналогичны выделенным рабочим, за 
 
 !!!note ""
 
-    [Progressive Web Apps: Working with Workers](https://developers.google.com/codelabs/pwa-training/pwa06--working-with-workers#0)
+    [Практикум: работа с воркерами](https://developers.google.com/codelabs/pwa-training/pwa06--working-with-workers)
 
 ## Ресурсы
 
