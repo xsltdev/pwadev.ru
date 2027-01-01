@@ -116,7 +116,9 @@ function openNewWindow() {
 
     Вторым аргументом функции `open()` является имя окна. Если окно с указанным именем уже открыто, движок заменит открытое окно с таким именем на новое навигационное. Если требуется всегда открывать новое окно, то необходимо использовать различные строковые значения для имени.
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-windows-basic" src="https://mlearn-pwa-windows-basic.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 !!!tip ""
 
@@ -209,7 +211,9 @@ screenDetails.addEventListener('screenschange', function() {
 
     <p class="ciu_embed" data-feature="mdn-api__Presentation" data-periods="future_1,current,past_1,past_2" data-accessible-colours="false"></p>
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-windows-screens" src="https://mlearn-pwa-windows-screens.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## Блокировка выключения экрана
 

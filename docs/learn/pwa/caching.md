@@ -158,7 +158,9 @@ self.addEventListener('install', (event) => {
 
 Более подробную информацию можно найти в документации [Cache object documentation](https://developer.mozilla.org/docs/Web/API/Cache).
 
-<iframe style="width: 100%; height: 350px;" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-asset-caching" src="https://learn-pwa-asset-caching.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## Отладка кэш-хранилища
 

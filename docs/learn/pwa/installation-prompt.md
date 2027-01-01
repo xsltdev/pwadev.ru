@@ -23,7 +23,9 @@ icon: material/open-in-app
 
 Посмотрите на рекламные поля в действии:
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-web-app-manifest-promotional" src="https://learn-pwa-web-app-manifest-promotional.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## Событие `beforeinstallprompt`
 
@@ -71,7 +73,7 @@ window.addEventListener('beforeinstallprompt', (e) => {
 
 !!!warning ""
 
-    Chrome и Edge на iOS и iPadOS не поддерживают установку PWA, поэтому событие `beforeinstallprompt` не может сработать. В этом случае единственным вариантом является открытие PWA с помощью Safari, где его можно установить из меню [поделиться, добавить на домашний экран](installation.md#installation-criteria).
+    На iOS и iPadOS событие `beforeinstallprompt` не срабатывает ни в Safari, ни в Chrome, ни в Edge: все они используют WebKit. С iOS 16.4 пункт «На экран Домой» есть в этих браузерах, установку пользователь запускает сам. Шаги описаны в главе [Установка](installation.md#installation-criteria).
 
 ### Лучшее место для подсказки
 
@@ -107,7 +109,9 @@ installButton.addEventListener('click', async () => {
 
 Попробуйте следующий пример в действии на браузере Chromium (настольном или Android).
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-web-app-install-prompt" src="https://mlearn-pwa-web-app-install-prompt.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## Fallback
 
@@ -132,7 +136,7 @@ installButton.addEventListener('click', async () => {
 
 !!!tip ""
 
-    Попробуйте сами, используя [Make it installable](https://web.dev/articles/codelab-make-installable) codelab.
+    Попробуйте сами в практикуме [Сделайте сайт устанавливаемым](https://web.dev/articles/codelab-make-installable).
 
 ## Библиотеки
 

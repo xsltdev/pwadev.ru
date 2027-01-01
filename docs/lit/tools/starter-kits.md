@@ -13,7 +13,7 @@ description: Стартовые наборы Lit - это шаблоны про�
 
 Оба проекта определяют компонент Lit. Они также добавляют набор дополнительных инструментов для разработки, линтинга и тестирования компонента:
 
--   Node.js и npm для управления зависимостями. Требуется Node.js 10 или выше.
+-   Node.js и npm для зависимостей. В старой документации стояло «Node.js 10 или выше». В README и `package.json` текущих стартеров нижней границы уже нет: берите актуальный LTS Node.js.
 -   Локальный сервер разработки, [Web Dev Server](https://modern-web.dev/docs/dev-server/overview/).
 -   Линтинг с помощью [ESLint](https://eslint.org/) и [lit-analyzer](https://www.npmjs.com/package/lit-analyzer).
 -   Тестирование с помощью [Web Test Runner](https://modern-web.dev/docs/test-runner/overview/).
@@ -47,7 +47,7 @@ description: Стартовые наборы Lit - это шаблоны про�
 
 !!!alert "Хотите, чтобы он был на GitHub?"
 
-    Если вы знакомы с git, вы можете захотеть создать репозиторий GitHub для вашего стартового проекта, вместо того чтобы просто загрузить zip-файл. Вы можете воспользоваться функцией [GitHub template repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template), чтобы создать свой собственный репозиторий из [JavaScript starter project](https://github.com/PolymerLabs/lit-element-starter-js) или [TypeScript starter project](https://github.com/PolymerLabs/lit-element-starter-ts). Затем клонируйте новый репозиторий и установите зависимости, как описано выше.
+    Если вы знакомы с git, создайте репозиторий GitHub из шаблона, а не из zip-файла. Функция [репозитория-шаблона GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template) берёт за основу [JavaScript starter project](https://github.com/lit/lit-element-starter-js) или [TypeScript starter project](https://github.com/lit/lit-element-starter-ts). Старые адреса `PolymerLabs` больше не используются. Затем клонируйте новый репозиторий и установите зависимости, как описано выше.
 
 ## Попробуйте свой проект
 
@@ -196,7 +196,7 @@ description: Стартовые наборы Lit - это шаблоны про�
 
 Подробную информацию о выполнении тестов и использовании других инструментов можно найти в README стартового проекта:
 
--   [TypeScript project README](https://github.com/PolymerLabs/lit-element-starter-ts/blob/master/README.md)
--   [JavaScript project README](https://github.com/PolymerLabs/lit-element-starter-js/blob/master/README.md)
+-   [README проекта на TypeScript](https://github.com/lit/lit-element-starter-ts/blob/main/README.md)
+-   [README проекта на JavaScript](https://github.com/lit/lit-element-starter-js/blob/main/README.md)
 
 Руководство по публикации компонента в `npm` см. в разделе [Публикация](./publishing.md).

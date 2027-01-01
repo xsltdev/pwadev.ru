@@ -11,7 +11,7 @@ icon: material/cog-box
 
 С его помощью можно решать такие задачи, как подбор стратегий кэширования к путям (или шаблонам маршрутизации), работа с потоками и использование таких функций, как фоновая синхронизация с соответствующими обратными связями.
 
-Workbox может помочь вам в управлении кэшированием и обслуживанием ресурсов. Это также самая распространенная библиотека для сервис-воркеров; ее используют [54% мобильных сайтов](https://almanac.httparchive.org/en/2022/pwa#workbox-usage), и она используется во многих инструментах сборки и CLI, включая Angular CLI, Create-React-App и Vue CLI. Существуют плагины и к большинству других библиотек и фреймворков, например к Next.js.
+Workbox помогает управлять кэшированием и выдачей ресурсов. В [Web Almanac 2022](https://almanac.httparchive.org/en/2022/pwa#workbox-usage) Workbox стоял на 54% мобильных страниц с PWA и почти на 60% настольных. В [главе PWA за 2025 год](https://almanac.httparchive.org/en/2025/pwa) долю библиотек уже не считают, зато сервис-воркер есть примерно у пятой части сайтов. Create React App и Vue CLI для новых проектов больше не используют: их сменили Vite и плагины вроде `vite-plugin-pwa`. В Angular CLI генерация сервис-воркера по-прежнему опирается на Workbox. Для Next.js рабочий путь офлайн-кэша — [Serwist](https://serwist.pages.dev/docs/next/getting-started), он тоже построен на идеях Workbox.
 
 !!!note ""
 
@@ -30,7 +30,7 @@ Workbox включает в себя несколько [библиотек](htt
 К числу популярных модулей относятся:
 
 -   [workbox-routing](https://developer.chrome.com/docs/workbox/modules/workbox-routing/): Когда сервис-воркер перехватывает запросы, этот модуль направляет их к различным функциям, предоставляющим ответы; это реализация обработчика события `fetch`, о котором говорится в главе [Обслуживание](serving.md).
--   [workbox-strategies](https://developer.chrome.com/docs/workbox/modules/workbox-strategies/): Набор стратегий кэширования во время выполнения запроса, таких как cache first и stale while revalidate; это реализация различных стратегий, упомянутых в главе [Обслуживание](serving.md).
+-   [workbox-strategies](https://developer.chrome.com/docs/workbox/modules/workbox-strategies/): Набор стратегий кэширования во время выполнения запроса, таких как cache first и «устаревший ответ с обновлением в фоне»; это реализация различных стратегий, упомянутых в главе [Обслуживание](serving.md).
 -   [workbox-precaching](https://developer.chrome.com/docs/workbox/modules/workbox-precaching/): Это реализация кэширования файлов в обработчике события `install` сервиса-воркера (также известного как прекэширование), о чем говорится в главе [Кеширование](caching.md). С помощью этого модуля можно легко обеспечить предварительное кэширование набора файлов и эффективно управлять обновлением этих ресурсов. Об обновлении ресурсов мы поговорим в главе [Обновление](update.md).
 -   [workbox-expiration](https://developer.chrome.com/docs/workbox/modules/workbox-expiration/): Это плагин, используемый со стратегиями кэширования для удаления кэшированных запросов на основе количества элементов в кэше или на основе возраста кэшированного запроса. Он помогает управлять кэшем и устанавливает ограничения по времени и количеству элементов в каждом кэше.
 -   [workbox-window](https://developer.chrome.com/docs/workbox/modules/workbox-window/): Набор модулей, предназначенных для работы в оконном контексте, то есть внутри веб-страниц PWA. С их помощью можно упростить процесс регистрации и обновления сервис-воркеров и обеспечить более удобное взаимодействие между кодом, выполняющимся в контексте сервис-воркера и в контексте окна.
@@ -151,7 +151,7 @@ setCatchHandler(async (options) => {
 
 !!!note ""
 
-    [Working With Workbox](https://developers.google.com/codelabs/pwa-training/pwa03--working-with-workbox?hl=pt#).
+    [Практикум Workbox](https://developers.google.com/codelabs/pwa-training/pwa03--working-with-workbox).
 
 ## Ресурсы
 

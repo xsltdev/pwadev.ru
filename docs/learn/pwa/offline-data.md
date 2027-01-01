@@ -17,7 +17,9 @@ icon: material/eye-off-outline
 -   WebStorage: Способ хранения пар строк ключ/значение, использующий локальное хранилище или хранилище сеансов. Он недоступен в контексте сервис-воркера. Этот API является синхронным, поэтому его не рекомендуется использовать для хранения сложных данных.
 -   Кэш-хранилище: Как описано в модуле [Caching](caching.md).
 
-{% Aside %} На поддерживаемых платформах можно также использовать [FileSystem Access API](https://developer.chrome.com/articles/file-system-access/) для чтения и записи в и из локальной файловой системы пользователя с соответствующими правами. Поскольку вы записываете файлы непосредственно в файловую систему, браузер не будет выделять эти данные в квоту вашего origin, и любое другое приложение может взаимодействовать с этими файлами, если пользователь разрешит это. {% endAside %}
+!!!note ""
+
+    На поддерживаемых платформах можно также использовать [FileSystem Access API](https://developer.chrome.com/articles/file-system-access/) для чтения и записи в и из локальной файловой системы пользователя с соответствующими правами. Поскольку вы записываете файлы непосредственно в файловую систему, браузер не будет выделять эти данные в квоту вашего origin, и любое другое приложение может взаимодействовать с этими файлами, если пользователь разрешит это.
 
 На поддерживаемых платформах можно управлять всеми устройствами хранения данных с помощью [Storage Manager API](https://developer.mozilla.org/docs/Web/API/StorageManager). API Cache Storage и IndexedDB обеспечивают асинхронный доступ к постоянным хранилищам для PWA и могут быть доступны из главного потока, веб-рабочих и сервис-воркеров. Оба они играют важную роль в обеспечении надежной работы PWA в условиях нестабильной или отсутствующей сети. Но когда следует использовать каждый из них?
 
@@ -25,7 +27,9 @@ icon: material/eye-off-outline
 
 Для хранения структурированных данных используйте _IndexedDB_. К ним относятся данные, которые должны быть доступны для поиска или комбинирования в NoSQL-подобном виде, а также другие данные, например, данные о конкретном пользователе, которые не обязательно должны соответствовать URL-запросу. Обратите внимание, что IndexedDB не предназначена для полнотекстового поиска.
 
-{% Aside 'caution' %} Все хранилища, независимо от того, как они используются, привязаны не только к PWA, для которого они предназначены, но и к их происхождению. Поэтому, если вы развертываете более одного PWA на одном источнике (что не рекомендуется), имейте в виду, что базы данных IndexedDB, кэш-хранилище и другие хранилища браузера будут разделять квоты между всеми сервис-воркерами и PWA. {% endAside %}
+!!!warning ""
+
+    Все хранилища, независимо от того, как они используются, привязаны не только к PWA, для которого они предназначены, но и к их происхождению. Поэтому, если вы развертываете более одного PWA на одном источнике (что не рекомендуется), имейте в виду, что базы данных IndexedDB, кэш-хранилище и другие хранилища браузера будут разделять квоты между всеми сервис-воркерами и PWA.
 
 ## IndexedDB
 
@@ -104,7 +108,9 @@ async function addData() {
 
 После добавления cookie рецепт окажется в базе данных вместе с другими рецептами. ID автоматически устанавливается и увеличивается с помощью indexedDB. Если выполнить этот код дважды, то будут получены две одинаковые записи о cookie.
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-offline-data-saving" src="https://learn-pwa-offline-data-saving.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Получение данных
 
@@ -126,11 +132,13 @@ async function getData() {
 }
 ```
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-offline-data-get" src="https://learn-pwa-offline-data-get.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 !!!tip "Попробуйте"
 
-    [Progressive Web Apps: IndexedDB](https://developers.google.com/codelabs/pwa-training/pwa03--indexeddb#0).
+    [Практикум IndexedDB](https://developers.google.com/codelabs/pwa-training/pwa03--indexeddb).
 
 ## Менеджер хранилища
 
@@ -155,7 +163,9 @@ if (navigator.storage && navigator.storage.estimate) {
 }
 ```
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-offline-data-storage" src="https://learn-pwa-offline-data-storage.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 В Chromium DevTools, открыв раздел **Storage** на вкладке **Application**, вы можете увидеть квоту вашего сайта и объем используемого хранилища в разбивке по используемым ресурсам.
 

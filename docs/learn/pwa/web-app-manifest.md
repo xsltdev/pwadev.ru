@@ -11,7 +11,7 @@ icon: material/web
 
 !!!warning ""
 
-    Манифест веб-приложения является обязательным [критерием устанавливаемости](installation.md#installation-criteria) в каждом браузере. Без него ваш PWA не установится.
+    В Chrome, Edge и других браузерах на Chromium манифест входит в [критерии установки](installation.md#installation-criteria). В Safari с iOS 26 и iPadOS 26 сайт открывается как веб-приложение и без манифеста, но имя, значок и режим окна по-прежнему задаёт именно он.
 
 Каждый PWA должен содержать один манифест для каждого приложения, обычно размещаемый в корневой папке и размещаемый на всех HTML-страницах, с которых может быть установлен ваш PWA. Его официальное расширение — `.webmanifest`, поэтому вы можете назвать свой манифест как-нибудь вроде `app.webmanifest`.
 
@@ -226,7 +226,9 @@ icon: material/web
 
 #### Попробуйте
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-web-app-manifest" src="https://learn-pwa-web-app-manifest.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 #### Всплывающие экраны
 
@@ -289,18 +291,28 @@ Safari на iOS и iPadOS, напротив, не использует мани�
 На Android можно получить более красивый пользовательский интерфейс установки, если указать значения для рекламных полей, как показано в следующем видеоролике
 
 <video controls>
-<sourcsrc="/learn/pwa/web-app-manifest-6.mp4" />
+<source src="/learn/pwa/web-app-manifest-6.mp4" />
 </video>
 
 Посмотрите на эти рекламные поля в действии:
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of learn-pwa-web-app-manifest-promotional" src="https://learn-pwa-web-app-manifest-promotional.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ### Поля возможностей
 
-Наконец, существует ряд полей, связанных с различными возможностями, которые ваш PWA может использовать в поддерживаемых браузерах, например, поля `shortcuts`, `share_target`, `display_override`, о которых мы рассказываем в главе [возможностях](capabilities.md). Существуют также поля `related_apps` и `prefer_related_apps` (см. главу [Обнаружение](detection.md) для получения дополнительной информации), позволяющие связать PWA с установленными приложениями, часто из магазина приложений.
+Ряд полей связан с возможностями, которые PWA использует в поддерживаемых браузерах. `shortcuts`, `share_target` и `display_override` разобраны в главе [Возможности](capabilities.md). `related_apps` и `prefer_related_apps` связывают PWA с приложением из магазина, см. главу [Обнаружение](detection.md).
 
-Многие новые поля могут появиться в будущем, пока браузеры будут добавлять новые возможности в Progressive Web Apps.
+`id`
+
+: устойчивый идентификатор приложения. Если его нет, браузер выводит идентификатор из `start_url`. Задайте `id` явно и не меняйте его между выпусками, иначе установленное приложение браузер сочтёт новым.
+
+`launch_handler`
+
+: как открывать уже установленное приложение, когда пользователь переходит по ссылке его области действия. Подполе `client_mode` принимает `navigate-new`, `navigate-existing`, `focus-existing` или `auto`. Подробности — в главе [Интеграция с ОС](os-integration.md).
+
+Поле `url_handlers` из ранних черновиков Chrome больше не поддерживается. Новые поля манифеста появляются вместе с возможностями браузеров.
 
 ## Ресурсы
 

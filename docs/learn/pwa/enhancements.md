@@ -61,7 +61,9 @@ icon: material/cellphone-charging
 
 Следующий пример кода определяет различные ярлыки приложений, которые можно попробовать, если установить приложение на Android с Chrome или на настольном компьютере с Edge или Chrome.
 
-<iframe width="100%" height="400" allow="geolocation; microphone; camera; midi; encrypted-media; xr-spatial-tracking; fullscreen" allowfullscreen="" sandbox="allow-scripts allow-modals allow-forms allow-same-origin allow-top-navigation-by-user-activation allow-downloads" data-testid="app-preview-iframe" title="Preview of mlearn-pwa-app-shortcuts" src="https://mlearn-pwa-app-shortcuts.glitch.me/"></iframe>
+!!!note "Интерактивный пример"
+
+    Живой пример с Glitch больше не открывается: хостинг проектов Glitch закрыт с июля 2025 года. Тот же код остаётся в исходной главе на web.dev.
 
 ## iOS и iPadOS
 
@@ -69,7 +71,7 @@ icon: material/cellphone-charging
 
 !!!warning ""
 
-    До iOS 16.4 PWA на iOS и iPadOS ставились только из Safari. С iOS 16.4 пункт «На экран Домой» есть и в других браузерах на WebKit. Автоматической подсказки установки, как `beforeinstallprompt` в Chromium, по-прежнему нет.
+    До iOS 16.4 PWA на iOS и iPadOS ставились только из Safari. С iOS 16.4 пункт «На экран Домой» есть и в других браузерах на WebKit. Автоматической подсказки установки, как `beforeinstallprompt` в Chromium, по-прежнему нет. С iOS 26 сайт открывается как веб-приложение по умолчанию, подробности — в главе [Установка](installation.md).
 
 ### Всплывающие экраны
 

@@ -6,6 +6,10 @@ description: Добро пожаловать в нашу новую обучаю
 
 <big>Добро пожаловать в нашу новую обучающую серию, посвященную увлекательному миру **Progressive Web Apps** (PWA)!</big>
 
+!!!warning "Архивный курс 2022 года"
+
+    Серия Microsoft вышла с 14 февраля 2022 года. Снимки экрана, имена инструментов и часть критериев установки относятся к тому времени. Категорию PWA из Lighthouse убрали в Lighthouse 12. Расширение, которое в серии называлось PWA Studio, сейчас называется PWABuilder Studio. Поле манифеста `url_handlers` снято, для запуска по ссылке используют `launch_handler`. Сервис-воркер по-прежнему нужен для офлайна, но Chrome больше не требует его для установки из меню. Актуальные критерии собраны в курсе [Учим PWA](../pwa/installation.md).
+
 ![Пришло время влюбиться в PWA Баннер со списком авторов](_media/kickoff.jpg)
 
 Начиная с 14 февраля 2022 г., в течение 30 дней мы будем публиковать статьи, цель которых — познакомить разработчиков с Progressive Web App. Мы будем публиковать материалы, охватывающие темы от 0 до 200 уровня. На прочтение каждой статьи отводится 5-10 минут, после чего приводится пример фрагмента или упражнение. Для изучения материала вам потребуются базовые знания в области веб-разработки. Мы надеемся, что новички быстро разберутся в материале, а эксперты узнают несколько новых вещей.
@@ -74,21 +78,21 @@ description: Добро пожаловать в нашу новую обучаю
     Вот текущий состав участников в алфавитном порядке:
 
     -   Аарон Густафсон | [@aarongustafson](https://twitter.com/AaronGustafson) — _Microsoft Edge_
-    -   Amrutha Srinivasan | [@amruthasrin](https://twitter.com/amruthasrin) — _Microsoft Windows_
-    -   Beth Pan | [@beth_panx](https://twitter.com/beth_panx) — _Microsoft Windows_
-    -   Chait Pinnamaneni | [@noobtiger11](https://twitter.com/noobtiger11) — _Microsoft Edge_
-    -   Diego González | [@diekus](https://twitter.com/diekus) — _Microsoft Edge_
-    -   Jaylyn Barbee | [@jaylynsatwork](https://twitter.com/jaylynsatwork) — _Microsoft Windows_
-    -   Judah Himango | [@JudahGabriel](https://twitter.com/JudahGabriel) — _Microsoft Windows_
+    -   Амрута Шринивасан | [@amruthasrin](https://twitter.com/amruthasrin) — _Microsoft Windows_
+    -   Бет Пан | [@beth_panx](https://twitter.com/beth_panx) — _Microsoft Windows_
+    -   Чайт Пиннаманени | [@noobtiger11](https://twitter.com/noobtiger11) — _Microsoft Edge_
+    -   Диего Гонсалес | [@diekus](https://twitter.com/diekus) — _Microsoft Edge_
+    -   Джейлин Барби | [@jaylynsatwork](https://twitter.com/jaylynsatwork) — _Microsoft Windows_
+    -   Джуда Химанго | [@JudahGabriel](https://twitter.com/JudahGabriel) — _Microsoft Windows_
     -   Джастин Уиллис | [@JustinWillis96](https://twitter.com/Justinwillis96) — _Microsoft Windows_
-    -   Kenneth Rohde Christiansen | [@kennethrohde](https://twitter.com/kennethrohde) — _Intel Web Platform Engineering_
+    -   Кеннет Роде Кристиансен | [@kennethrohde](https://twitter.com/kennethrohde) — _Intel Web Platform Engineering_
     -   Маркус Феллинг | [@MarcusFelling](https://twitter.com/MarcusFelling) — _Microsoft .NET_
     -   Максим Сальников | [@webmaxru](https://twitter.com/webmaxru) — _Microsoft Norway Developer Relations_
     -   Никола Метулев | [@metulev](https://twitter.com/metulev) — _Microsoft Windows_
-    -   Nitya Narasimhan | [@nitya](https://twitter.com/nitya) — _Microsoft Cloud Advocacy / DevRel_
+    -   Нитья Нарасимхан | [@nitya](https://twitter.com/nitya) — _Microsoft Cloud Advocacy / DevRel_
     -   Патрик Броссет | [@patrickbrosset](https://twitter.com/patrickbrosset) — _Microsoft Edge_
     -   Стефани Стимак | [@seaotta](https://twitter.com/seaotta) — _Microsoft Edge_
-    -   Zachary Teutsch | [@devteutsch](https://twitter.com/devteutsch) — _Microsoft Windows_.
+    -   Закари Тойч | [@devteutsch](https://twitter.com/devteutsch) — _Microsoft Windows_.
 
 !!!danger "Перевод"
 

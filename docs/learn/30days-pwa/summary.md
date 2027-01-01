@@ -45,7 +45,7 @@
 **Ресурсы:**
 
 -   [PWABuilder Project](https://aka.ms/learn-PWA/30Days-3.1/github.com/pwa-builder/PWABuilder)
--   [PWA Studio](https://aka.ms/learn-PWA/30Days-3.1/pwa-studio)
+-   [PWABuilder Studio](https://aka.ms/learn-PWA/30Days-3.1/pwa-studio)
 -   [PWA Starter](https://aka.ms/learn-PWA/30Days-3.1/github.com/pwa-builder/pwa-starter)
 -   [PWABuilder.com](https://aka.ms/learn-PWA/30Days-3.2/www.pwabuilder.com)
 -   [Device Emulation tool](https://aka.ms/learn-PWA/device-emulation)
